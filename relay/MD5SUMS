@@ -30,3 +30,6 @@ de49243d1cddd945a5f377aae9633d15  desk_bundle3/iim8.py
 de7a07ea65d5595afda61419bfe5b198  desk5_bundle4/mk_v27x.py
 7d620297a5b27986571c4fb0d50bafeb  desk5_bundle4/mk_dgrid_mr.py
 ef4963ccb6719165b61ab1599e3de79c  desk5_bundle7/chain.sh
+e9b3c94e6707d23384eca511b4179685  desk_bundle6/cl_band.json
+66c57713a784b18dd6a6d08b1d0e5da7  desk_bundle6/fs_sym3d_band.py
+f6e10f659168183e5163f235dfc7e0b8  desk_bundle6/wall2d_c.py
