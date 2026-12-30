@@ -21,7 +21,7 @@ WN, WH, WX, WZ = np.array([[0.9615501576, 1.0442451581, 1.0031576750, 0.99778532
       [0.5166600715, 0.9663299454, 1.0218107597, 0.9997141870]])
 # surface values: vz(0) = RZ . (vz0, vz1, vz2, h dx vx0 + h dy vy0), vx(0) = RX . (vx0, vx1, h dx vz0); vz0 alone is up to 31 % wrong at 20 Hz.
 # surface forces: exact transpose, i.e. dt v[m] += R[m] F / (rho h^3 W[m]) with W = WZ for vz rows, WX for vx / vy rows, and -h dx / -h dy of the last weight
-RZ, RX = np.array([0.63, 0.58, -0.21, 0.12]), np.array([1.25, -0.25, -0.25])
+RZ, RX = np.array([0.63, 0.58, -0.21, 0.12]), np.array([1.25, -0.25, 0.25])
 def ops(n):
     """dense operators (h = 1): Gz, Gx (row = where the strain lives), Qz, weights"""
     Gz, Gx, Qz = np.zeros((n, n)), np.zeros((n, n)), np.eye(n); w = np.ones((4, n)); w[:, :4] = WN, WH, WX, WZ
