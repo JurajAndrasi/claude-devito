@@ -23,7 +23,7 @@ rep('PT8, ROT_ORDER = ', '''def _recip_runs(x_, h_, stf):
 PT8, ROT_ORDER = ''')
 rep('SRC, eq_src, n_pts = {}, [], {}\n', '''SRC, eq_src, n_pts = {}, [], {}
 RUNS = list(dict.fromkeys(s_['run'] for s_ in SOURCES if s_.get('run')))   # v27x: run tags
-assert not RUNS or (all(s_.get('run') for s_ in SOURCES) and not OOC_LT and not RESIDENT and not HAVE_MPI), \\
+assert not RUNS or (all(s_.get('run') for s_ in SOURCES) and not OOC_LT and not RESIDENT and NPROCS == 1), \\
     "source key 'run': on all sources; not with OOC, FD_GPU_RESIDENT, MPI"
 SRC_FULL = {}
 def select_run(k):

@@ -13,9 +13,7 @@ f361ebee4763595522d36f2a5c30b97e  desk2_bundle10/mk_fp16.py
 e316ceae802cfa7f6c111f8f98ce9824  desk5_bundle2/mk_v27q.py
 9ef601a0c0872904c26f266af439842e  desk5_bundle3/mk_dgrid_yw.py
 521cff221c63d520d82a4e1f3574b5a6  desk5_bundle3/mk_v27w.py
-e94dedce86a85323db58c010f8ea9cbc  desk5_bundle4/mk_dgrid_mr.py
 3cce8b765ec937c9632f3c448d2a8ec8  desk5_bundle4/mk_v27r.py
-c148067c2063276e554cfaa6f55ff567  desk5_bundle4/mk_v27x.py
 83d0145da0fea39ebc1a90abc3f2c555  desk2_bundle11/queue_kernel.py
 21a868fbe61fa1de2f94066e7c7dfc34  desk3_bundle6/mk_dgrid_sbp2.py
 25cf7e02c4a1509ba3415d2469d50645  desk_bundle5/fs_sym8_recip.py
@@ -29,3 +27,6 @@ b07da40089e547ae1cea30d0e2fb476a  desk_bundle4/fs_sym.py
 de49243d1cddd945a5f377aae9633d15  desk_bundle3/iim8.py
 55d01505312f781a793623b7d1c50e15  desk5_bundle6/mk_v27f1.py
 1882bca0151efca0aed87bf5d8fed568  desk5_bundle6/mk_v27f2.py
+de7a07ea65d5595afda61419bfe5b198  desk5_bundle4/mk_v27x.py
+7d620297a5b27986571c4fb0d50bafeb  desk5_bundle4/mk_dgrid_mr.py
+ef4963ccb6719165b61ab1599e3de79c  desk5_bundle7/chain.sh
