@@ -1,0 +1,53 @@
+--- custom_kernel.py
++++ custom_kernel.py
+@@ -422,6 +422,50 @@
+ 
+ MODES = {'fuse_surf2': fuse_surf2, 'fuse_pick': fuse_pick, 'fuse_compact': fuse_compact, 'fuse_surf': fuse_surf, 'identity': lambda s: (s, 'source unchanged')}
+ 
++def reorder(src, to):
++    """x-contiguous code (FD_FINE_XCONTIG): kernels over x, y, z between index order [y][z][x] and the order [x][y][z] the modes expect"""
++    L, i = src.split('\n'), 0
++    while i < len(L):
++        i += 1
++        if not L[i - 1].strip().startswith('#pragma acc parallel loop'):
++            continue
++        k = Kernel(L, i - 1)
++        at = [j for j in range(k.i, k.e) if FOR.match(L[j])]
++        v = [FOR.match(L[j]).group(1) for j in at]
++        if len(v) < 2 or not set(v) <= set('xyz'):
++            continue
++        ind = [re.match(r' *', L[j]).group(0) for j in at]
++        T = {FOR.match(L[j]).group(1): L[j].strip() for j in at}
++        for j, p, n in zip(at, ind, [d for d in ('xyz' if to == 'xyz' else 'yzx') if d in T]):
++            L[j] = p + T[n]
++
++        def ref(m):
++            ix = _ix(m.group(2))
++            t, q = ([ix[0]], ix[1:]) if ix[0] in ('t0', 't1', 't2') else ([], ix)
++            q = q if len(q) < 2 else q[-1:] + q[:-1] if to == 'xyz' else q[1:] + q[:1]
++            return m.group(1) + ''.join(f'[{e}]' for e in t + q)
++        for j in range(at[-1] + 1, k.e):
++            L[j] = REF.sub(ref, L[j])
++        i = k.e
++    return '\n'.join(L)
++
++
++def layout(f):
++    """mode f for either memory order"""
++    def g(src):
++        nest = re.findall(r'collapse\(3\).*\n *for \(int ([xyz]) .*\n *\{\n *for \(int ([xyz]) .*\n *\{\n *for \(int ([xyz]) ', src)
++        if not nest or set(nest) == {('x', 'y', 'z')}:
++            return f(src)
++        need(set(nest) == {('y', 'z', 'x')}, f'mixed loop orders {sorted(set(nest))}')
++        c = reorder(src, 'xyz')
++        need(reorder(c, 'yzx') == src, 'index order [y][z][x]: translation is not reversible')
++        new, info = f(c)
++        return reorder(new, 'yzx'), info + ', x-contiguous layout'
++    return g
++
++
++MODES = {m: layout(f) for m, f in MODES.items()}
++
+ if __name__ == '__main__':                                           # python custom_kernel.py old.cpp new.cpp [mode]
+     import sys
+     code, txt = MODES[sys.argv[3] if len(sys.argv) > 3 else 'fuse_surf2'](open(sys.argv[1]).read())
