@@ -10,3 +10,5 @@ b15491bee6119c866c5b8ea188bce2ec  desk2_bundle7/rock_kernel.py
 0e9883b338a858a9c2ede50ddb7db3ac  desk2_bundle9/mk_dgrid_sep.py
 9066cca1093eedc9f6f04c603fe55404  desk_bundle4/fs_sym.py
 4afb8d9e5256d20bb684a80104987f52  desk_bundle4/fs_sym3d.py
+f361ebee4763595522d36f2a5c30b97e  desk2_bundle10/mk_fp16.py
+e316ceae802cfa7f6c111f8f98ce9824  desk5_bundle2/mk_v27q.py
