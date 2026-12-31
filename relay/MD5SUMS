@@ -50,3 +50,6 @@ fd66d3dbd89cc8d6eb918e2a6c357b6b  desk5_bundle10/band_merge.py
 8de78c969491532e7785a411028f1882  desk2_bundle19/ky2d.cu
 ad250f52aa82c4cf76f2e74d2cb2b0e6  desk2_bundle19/mk_ky_model.py
 bb58224c69643fa21cb2b5c922c7b754  desk5_bundle11/mk_v27e.py
+337a179841758e53a5a96b7c070330fc  desk4/modal_gx10.py
+a27bda52159e4fe65d0c5718c3b29849  desk5_bundle12/mk_dgrid_out.py
+683fb020ec9cf8afed71ac1dd236054c  desk5_bundle12/station.sh
