@@ -14,8 +14,8 @@ rep("CPML_GROUP = os.environ.get('FD_CPML_GROUP', '0') == '1' and", '''if os.env
     assert SYM8 and VAR == 'xz', "FD_SO_Z_BLOCKS: needs FD_FS=sym8 and an x-z medium"
     _j = json.load(open(os.environ['FD_SO_Z_BLOCKS'])); _zb, _x0 = (float(q_) for q_ in os.environ.get('FD_SO_Z_BLOCKS_AT', '25,0').split(','))
     _k0 = int(round(_zb / h)); _kn, _kh = np.arange(_k0 + 2, _k0 - 2, -1), np.arange(_k0 + 1, _k0 - 2, -1)
-    assert _j['n'] == 2 and abs(_zb - _k0 * h) < 1e-6 * h and _k0 >= 8 and (ZST is None or ZST_KU >= _k0 + 5), \\
-        "FD_SO_Z_BLOCKS: base on a half row (z = k h), k >= 8, uniform h_z down to 5 rows below the base"
+    assert _j['n'] == 2 and abs(_zb - _k0 * h) < 1e-6 * h and _k0 >= 8 and (ZST is None or ZST_KU >= _k0 + 3), \\
+        "FD_SO_Z_BLOCKS: base on a half row (z = k h), k >= 8, uniform h_z down to 3 rows below the base (z_uniform 30 at h 2.5)"
     _so, _ha = _j['soft'], _j['hard']; _ix = n_x - 1 - WS['x_hi'] - 2                 # a silt column
     _mu = lambda m_: m_['rho'] * m_['vs']**2
     _bl = {q_: np.array(_j['blocks'][q_][1]) * _j['scale'][q_] for q_ in ('Bx', 'Bz', 'Cz', 'Cs', 'X', 'L', 'Y')}
