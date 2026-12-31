@@ -38,3 +38,7 @@ add1f42a4f87fd252f0ea6f7d6a5cf47  desk3_bundle9/mk_dgrid_sbp3.py
 47fe3505abea338ef73c1d3d1cb4f935  desk_bundle6/iim_recip_so8z.json
 abf5d0766290494957174fd98a0a8cb4  desk5_bundle8/mk_v27y.py
 2b813945cdc1fe6e4f9a84f8a37dba47  desk5_bundle9/mk_v27b.py
+8d3cc474f003d00b07f7879d7d2e38bd  desk2_bundle15/mk_coarse.py
+0f61be303293a8f6fde55533ae2c338e  desk2_bundle15/mk_dgrid_c.py
+56ae049ab7c27a553023bc305425b4eb  desk2_bundle17/batch2d.cu
+c9ae441194e974f5de9b73751436f396  desk2_bundle17/stream3d.cu
