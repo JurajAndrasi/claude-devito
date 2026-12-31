@@ -42,3 +42,5 @@ abf5d0766290494957174fd98a0a8cb4  desk5_bundle8/mk_v27y.py
 0f61be303293a8f6fde55533ae2c338e  desk2_bundle15/mk_dgrid_c.py
 56ae049ab7c27a553023bc305425b4eb  desk2_bundle17/batch2d.cu
 c9ae441194e974f5de9b73751436f396  desk2_bundle17/stream3d.cu
+275d4f6634b252351271544004c6f3f2  desk2_bundle18/mc_cpu.py
+0c41f54cb1003cd40aab769831139c18  desk2_bundle18/mc_gpu.cu
