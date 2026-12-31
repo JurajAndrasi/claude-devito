@@ -12,6 +12,9 @@ def medium(f, law):                                              # constant Q (Q
     def m(r, vp, vs, qs, qp, gs, gp): return r, r*(vp*(1 + gp))**2*(1 - 1j/qp), r*(vs*(1 + gs))**2*(1 - 1j/qs)
     L = np.log(f)/np.pi; ro = m(2500., 2000., 1000., 100., 200., L/100, L/200)
     if law == 'Q20f': qs = 20*max(f, 1)**.5; gs = (1 - f**-.5)/10/np.pi if f > 1 else L/20; return m(1900., 500., 200., qs, 2*qs, gs, gs/2), ro
+    if law[0] == 'K':                                             # K20, K40: exact constant-Q law (Kjartansson 1979), phase velocity given at 1 Hz, as the FD fits use (qband.Mq); rock too
+        def k(c, q): g = np.arctan(1/q)/np.pi; return c*c*np.cos(np.pi*g/2)**2*f**(2*g)*np.exp(-1j*np.pi*g)
+        q = float(law[1:]); return (1900., 1900.*k(500., 2*q), 1900.*k(200., q)), (2500., 2500.*k(2000., 200.), 2500.*k(1000., 100.))
     q = dict(Q20=20., Q40=40.)[law]; return m(1900., 500., 200., q, 2*q, L/q, L/2/q), ro
 PAR = np.outer([1, -1, 1], [1, -1, 1])[None]
 def one(a):

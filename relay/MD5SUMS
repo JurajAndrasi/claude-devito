@@ -62,3 +62,7 @@ d4101836990c4918e979537580d79b30  relay/desk_bundle12/modes3d.py
 2a116b667b045d8f10d4c62d858ac4b3  desk_bundle14/gate3d.py
 141df762b272bcbd6ab485197b58e061  desk_bundle14/modes3d.py
 f753567c5e7616c3a8775d03625b8d34  desk_bundle14/xcheck.py
+673eb29146b393e968a4c3d0ac11a5a2  desk_bundle14/gate3d.py
+d4d09fb249876f2e634be90d8d98341f  desk_bundle14/modes3d.py
+2e739dc0961c3c3a8b1b1e8d93888ffd  desk_bundle14/xcheck.py
+2e053d007c3e30d0fd72b08333eff674  desk4/modal2ref.py

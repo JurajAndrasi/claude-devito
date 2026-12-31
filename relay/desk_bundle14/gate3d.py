@@ -1,4 +1,4 @@
-"""gate3d v2 (D7, D13): FD traces of a RECIP / RECIPBOX run against the 3D layer-mode reference of modes3d.py.
+"""gate3d v3 (D7, D13): FD traces of a RECIP / RECIPBOX run against the 3D layer-mode reference of modes3d.py.
 python gate3d.py REF.npz JOBDIR|TRACES.npz --force z --fp 5 [--gam 2] [--dt DT] [--bands 8-20,8-12,12-20] [--no-tcorr] [--target 14]
 JOBDIR: dg_traces.npy (nt, 3, nrec) velocities per step and a *_setup.npz with rec_coords, dt (as desk 4 modal_gx10.py); or an npz with t0 = first sample time, dt, v (nt, 3, nrec), rec (nrec, 2+).
 Time dispersion of the leapfrog is removed exactly (spectrum taken at the numerical frequency, divided by the discrete source, times a Ricker of --target Hz, so that 8-20 Hz are really weighted). Prints per band, row and side: TF envelope / phase misfits, then the rms numbers. Writes gate3d.json.
@@ -9,7 +9,7 @@ import numpy as np
 def stf(t, fp, g): ts = .45*g/fp; s = lambda u: np.exp(-(2*np.pi*fp*u/g)**2)*np.cos(2*np.pi*fp*u); return np.where(t < 0, 0, np.where(t <= 2*ts, s(t - ts), s(ts)))
 def load(p, dt):
     if p.endswith('.npz'): z = np.load(p); return z['v'], float(z['t0']), float(z['dt']), z['rec']
-    q = np.load((glob.glob(p + '/fine/*_setup.npz') + glob.glob(p + '/**/*_setup.npz', recursive=True))[0], allow_pickle=True); v = np.load(p + '/dg_traces.npy'); dt = dt or float(q['dt']); return v, 2.5*dt, dt, np.asarray(q['rec_coords'], float)     # sample n is v at (n + 2.5) dt, as in band_merge.py: CHECK with a zero-offset arrival
+    q = np.load((glob.glob(p + '/fine/*_setup.npz') + glob.glob(p + '/**/*_setup.npz', recursive=True))[0], allow_pickle=True); v = np.load(p + '/dg_traces.npy'); dt = dt or float(q['dt']); return v, .5*dt, dt, np.asarray(q['rec_coords'], float)     # sample n of dg_traces.npy is v^(n+1/2), t = (n + 1/2) dt, as band_merge.py reads it (v1, v2 had 2.5 dt by mistake: every lag 2 dt too large)
 # S: target Ricker; Sn: discrete FD source with its constant tail, which matters at 20 Hz
 FT = np.geomspace(8, 20, 25)
 def morlet(x, dt, f=FT, w0=6.):
