@@ -44,3 +44,6 @@ abf5d0766290494957174fd98a0a8cb4  desk5_bundle8/mk_v27y.py
 c9ae441194e974f5de9b73751436f396  desk2_bundle17/stream3d.cu
 275d4f6634b252351271544004c6f3f2  desk2_bundle18/mc_cpu.py
 0c41f54cb1003cd40aab769831139c18  desk2_bundle18/mc_gpu.cu
+b3a837a04b8951246abbc4d5c5deb1c0  desk_bundle7/mk_v27p.py
+2a4d7d35bbd594e7c154e70c80b0a9ae  desk5_bundle10/mk_v27d.py
+fd66d3dbd89cc8d6eb918e2a6c357b6b  desk5_bundle10/band_merge.py
