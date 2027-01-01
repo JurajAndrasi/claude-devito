@@ -60,10 +60,8 @@ d4101836990c4918e979537580d79b30  relay/desk_bundle12/modes3d.py
 7b6bf5fd738eba2338ea9bb2dd2732b8  relay/desk3_bundle15/mk_dgrid_kc.py
 79a98824c4f1e7a060566e7dd0536506  relay/desk5_bundle13/mk_v27k.py
 2a116b667b045d8f10d4c62d858ac4b3  desk_bundle14/gate3d.py
-141df762b272bcbd6ab485197b58e061  desk_bundle14/modes3d.py
 f753567c5e7616c3a8775d03625b8d34  desk_bundle14/xcheck.py
 673eb29146b393e968a4c3d0ac11a5a2  desk_bundle14/gate3d.py
-d4d09fb249876f2e634be90d8d98341f  desk_bundle14/modes3d.py
 2e739dc0961c3c3a8b1b1e8d93888ffd  desk_bundle14/xcheck.py
 2e053d007c3e30d0fd72b08333eff674  desk4/modal2ref.py
 983b261612327bbdf635ff860bbf5327  desk_bundle14/gate3d.py
@@ -74,3 +72,4 @@ f32367cb5012e14ccc7629ec10c146fc  desk5_bundle14/mk_v27y4.py
 1f6e4f73687ec55e7491ab4da00638a1  desk_bundle14/iim_wall_recip.json
 a2c5d740f03058ff46b113789328243b  desk_bundle14/iim_recip_v2.json
 0d273cdae9c9e7137648d174a56c3760  desk_bundle14/mk_v27wb.py
+c62ddedd2d10d320bfc22840a04f56f4  desk_bundle14/modes3d.py
